@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Present Beauty Lounge - ສະຕັອກສິນຄ້າ</title>
+  
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card-bg: #181c27;
+      --border: #2d3139;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --rose: #f43f5e;
+      --rose-dim: rgba(244, 63, 94, 0.1);
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.1);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.1);
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 40px;
+      user-select: none;
+    }
+
+    header {
+      background-color: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-container {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .header-container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .logo-section {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      padding: 8px;
+      background-color: var(--rose-dim);
+      border-radius: 12px;
+      color: var(--rose);
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .logo-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .logo-subtitle {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .backup-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .backup-buttons {
+        width: auto;
+      }
+    }
+
+    .btn-action {
+      background-color: #1e2435;
+      border: 1px solid #374151;
+      color: var(--text);
+      font-weight: bold;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.1s;
+    }
+
+    .btn-action:active {
+      background-color: #374151;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 12px auto 0;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background-color: var(--card-bg);
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: bold;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    .controls-card {
+      background-color: var(--card-bg);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      background-color: #0f1117;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--rose);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .select-cat {
+      flex: 1;
+      padding: 10px;
+      background-color: #0f1117;
+      border: 1px solid #374151;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-add {
+      background-color: var(--rose);
+      color: #fff;
+      font-weight: bold;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add:active {
+      opacity: 0.8;
+    }
+
+    .pill-container {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .pill-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: #1e2435;
+      color: var(--text-muted);
+      border: 1px solid #374151;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pill-btn.active {
+      background-color: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .table-wrapper {
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      overflow: hidden;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 600px;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: rgba(15, 17, 23, 0.4);
+      color: var(--text-muted);
+      padding: 10px 12px;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid rgba(45, 49, 57, 0.4);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-qty {
+      width: 28px;
+      height: 28px;
+      background-color: #1e2435;
+      border: 1px solid #374151;
+      color: var(--text);
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-qty:active {
+      background-color: #374151;
+    }
+
+    .qty-display {
+      width: 24px;
+      text-align: center;
+      font-weight: bold;
+      color: #fff;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .badge-ok {
+      background-color: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .badge-low {
+      background-color: var(--amber-dim);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .badge-out {
+      background-color: var(--rose-dim);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.2);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.8);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+    }
+
+    .modal-overlay.flex {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border: 1px solid #374151;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 16px;
+      overflow: hidden;
+      transform: scale(0.95);
+      transition: transform 0.15s ease-out;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      background-color: rgba(15, 17, 23, 0.5);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 8px 12px;
+      background-color: #0f1117;
+      border: 1px solid #374151;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-row-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-footer {
+      padding: 10px 14px;
+      background-color: rgba(15, 17, 23, 0.5);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-modal-close {
+      padding: 6px 12px;
+      background-color: #1e2435;
+      color: var(--text-muted);
+      border: 1px solid #374151;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-modal-save {
+      padding: 6px 16px;
+      background-color: var(--rose);
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .empty-message {
+      padding: 32px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .btn-tbl-action {
+      padding: 6px 10px;
+      background-color: #1e2435;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-tbl-action.delete {
+      background-color: var(--rose-dim);
+      color: var(--rose);
+      border-color: rgba(244, 63, 94, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="header-container">
+      <div class="logo-section">
+        <div class="logo-icon">✨</div>
+        <div>
+          <h1 class="logo-title">Present Beauty Lounge</h1>
+          <p class="logo-subtitle">ລະບົບຈັດການຄັງສິນຄ້າ & ສະຕັອກ (iPhone Version)</p>
+        </div>
+      </div>
+      
+      <div class="backup-buttons">
+        <button onclick="exportBackup()" class="btn-action">📥 Backup</button>
+        <button onclick="document.getElementById('fileInput').click()" class="btn-action">📤 Import</button>
+        <input type="file" id="fileInput" class="hidden" style="display: none;" accept=".json" onchange="importBackup(event)" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- DASHBOARD -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <p class="stat-label">ສິນຄ້າທັງໝົດ</p>
+        <h3 id="totalItems" class="stat-value">0</h3>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">ສະຕັອກລວມ</p>
+        <h3 id="totalQty" class="stat-value" style="color: var(--emerald);">0</h3>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">ໃກ້ໝົດ / ໝົດແລ້ວ</p>
+        <h3 id="totalAlerts" class="stat-value" style="color: var(--amber);">0</h3>
+      </div>
+      <div class="stat-card">
+        <p class="stat-label">ມູນຄ່າສະຕັອກ</p>
+        <h3 id="totalValue" class="stat-value" style="color: var(--purple);">0 ₭</h3>
+      </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls-card">
+      <input type="text" id="searchBar" oninput="render()" placeholder="🔍 ຄົ້ນຫາຊື່ ຫຼື ໝວດໝູ່..." class="search-input" />
+      
+      <div class="filter-row">
+        <select id="catSelect" onchange="render()" class="select-cat"></select>
+        <button onclick="openModal()" class="btn-add">➕ ເພີ່ມສິນຄ້າ</button>
+      </div>
+
+      <div class="pill-container">
+        <button id="fAll" onclick="setStatusFilter('ALL')" class="pill-btn active">ທັງໝົດ</button>
+        <button id="fIn" onclick="setStatusFilter('INSTOCK')" class="pill-btn">ມີສິນຄ້າ</button>
+        <button id="fLow" onclick="setStatusFilter('LOW')" class="pill-btn">ໃກ້ໝົດ</button>
+        <button id="fOut" onclick="setStatusFilter('OUT')" class="pill-btn">ໝົດແລ້ວ</button>
+      </div>
+    </div>
+
+    <!-- TABLE VIEW -->
+    <div class="table-wrapper">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th style="padding-left: 12px; width: 200px;">ລາຍການສິນຄ້າ</th>
+              <th>ໝວດໝູ່</th>
+              <th style="text-align: center; width: 110px;">ຈຳນວນ</th>
+              <th style="text-align: right; width: 100px;">ລາຄา</th>
+              <th style="text-align: center; width: 90px;">ສະຖານະ</th>
+              <th style="text-align: center; width: 100px;">ຈັດການ</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyView" class="empty-message hidden">❌ ບໍ່ພົບຂໍ້ມູນ</div>
+    </div>
+  </main>
+
+  <!-- POPUP MODAL -->
+  <div id="modal" class="modal-overlay" onclick="closeModalOnOverlay(event)">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle" style="font-size: 13px; font-weight: bold; color: #fff;">ເພີ່ມສິນຄ້າ</h3>
+        <button onclick="closeModal()" style="background: none; border: none; color: var(--text-muted); cursor: font-size: 16px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>ຊື່ສິນຄ້າ *</label>
+          <input type="text" id="inpName" class="form-control" placeholder="ປ້ອນຊື່ສິນຄ້າ" />
+        </div>
+        <div class="form-group">
+          <label>💡 ໝວດໝູ່</label>
+          <input type="text" id="inpCat" list="catList" class="form-control" placeholder="ພິມໝວດໝູ່" />
+          <datalist id="catList"></datalist>
+        </div>
+        <div class="form-row-grid">
+          <div class="form-group">
+            <label>ຈຳນວນສະຕັອກ</label>
+            <input type="number" id="inpQty" class="form-control" style="text-align: center;" value="0" />
+          </div>
+          <div class="form-group">
+            <label>ເຕືອນເມື່ອຕໍ່າກວ່າ</label>
+            <input type="number" id="inpThresh" class="form-control" style="text-align: center;" value="10" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ລາຄາຕໍ່ໜ່ວຍ (₭)</label>
+          <input type="number" id="inpPrice" class="form-control" value="0" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal()" class="btn-modal-close">ຍົກເລີກ</button>
+        <button onclick="saveDataItem()" class="btn-modal-save">ບັນທຶກ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_ITEMS = [
+      { id: 1, name: "SiSi Fat (ກ່ອງເຫຼືອງ)", cat: "ຫັດຖະການ Filler", qty: 4, price: 0, thresh: 2 },
+      { id: 2, name: "Diamond Fat", cat: "ຫັດຖະການ Filler", qty: 2, price: 0, thresh: 2 },
+      { id: 3, name: "Body Fat", cat: "ຫັດຖະການ Filler", qty: 1, price: 0, thresh: 2 },
+      { id: 4, name: "Filler Elasty (ກ່ອງທອງ)", cat: "ຫັດຖະການ Filler", qty: 3, price: 0, thresh: 2 },
+      { id: 5, name: "Filler E.P.T.Q", cat: "ຫັດຖະການ Filler", qty: 8, price: 0, thresh: 3 },
+      { id: 6, name: "Filler Restylane", cat: "ຫັດຖະການ Filler", qty: 0, price: 0, thresh: 2 },
+      { id: 7, name: "Botox NABOTA 100u (ກ່ອງແດງ)", cat: "ຫັດຖະການ ໂບ໋ທອກ", qty: 1, price: 0, thresh: 2 },
+      { id: 8, name: "Botox NABOTA 200u (ກ່ອງສົ້ມ)", cat: "ຫັດຖะການ ໂບ໋ທອກ", qty: 1, price: 0, thresh: 2 },
+      { id: 9, name: "Botox Bienox (ກ່ອງຟ້າ)", cat: "ຫັດຖະການ ໂບ໋ທອກ", qty: 2, price: 0, thresh: 2 },
+      { id: 10, name: "Botox Allergan", cat: "ຫັດຖະການ ໂບ໋ທອກ", qty: 0, price: 0, thresh: 2 },
+      { id: 11, name: "REJURAN (ກ່ອງດຳ)", cat: "ຫັດຖະການ ໜ້າໃສ", qty: 0, price: 0, thresh: 2 },
+      { id: 12, name: "Dopa Glow", cat: "ຫັດຖະການ ໜ້າໃສ", qty: 0, price: 0, thresh: 2 },
+      { id: 13, name: "Exosome", cat: "ຫັດຖະການ ໜ້າໃສ", qty: 0, price: 0, thresh: 2 },
+      { id: 14, name: "Chanel", cat: "ຫັດຖະການ ໜ້າໃສ", qty: 0, price: 0, thresh: 2 },
+      { id: 15, name: "IV Liponex (ດຣິບຜິວສົ້ມ)", cat: "ຫັດຖະການ ໜ້າໃສ", qty: 19, price: 0, thresh: 5 },
+      { id: 16, name: "ເຂັມ Nipro (No.27, 30, 32)", cat: "เครื่องมือ & ອຸປະກອນ", qty: 120, price: 85, thresh: 50 },
+      { id: 17, name: "Syringe (1ml, 3ml, 5ml)", cat: "ເຄື່ອງມື & ອຸປະກອນ", qty: 45, price: 0, thresh: 20 },
+      { id: 18, name: "ສາຍນ້ຳເກືອ IV Set", cat: "ລາຍການຢາ", qty: 50, price: 0, thresh: 15 },
+      { id: 19, name: "Paracetamol 500mg (ແຜງ)", cat: "ລາຍການຢາ", qty: 42, price: 0, thresh: 10 }
+    ];
+
+    let items = [];
+    let editId = null;
+    let currentFilterStatus = 'ALL';
+
+    function init() {
+      try {
+        const localData = localStorage.getItem('present_beauty_stock_v3');
+        if (localData) {
+          items = JSON.parse(localData);
+        } else {
+          items = INITIAL_ITEMS;
+          saveToLocalStorage();
+        }
+      } catch (e) {
+        items = INITIAL_ITEMS;
+      }
+      render();
+    }
+
+    function saveToLocalStorage() {
+      try {
+        localStorage.setItem('present_beauty_stock_v3', JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function render() {
+      const search = document.getElementById('searchBar').value.toLowerCase().trim();
+      const catFilter = document.getElementById('catSelect').value || 'ALL';
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      const categories = [...new Set(items.map(i => i.cat || 'ທົ່ວໄປ'))].sort();
+      const catSelect = document.getElementById('catSelect');
+      catSelect.innerHTML = '<option value="ALL">ທຸກໝວດໝູ່</option>';
+      categories.forEach(c => {
+        catSelect.innerHTML += `<option value="${c}">${c}</option>`;
+      });
+      catSelect.value = catFilter;
+
+      const dl = document.getElementById('catList');
+      dl.innerHTML = '';
+      categories.forEach(c => { dl.innerHTML += `<option value="${c}">`; });
+
+      const filtered = items.filter(item => {
+        const matchSearch = item.name.toLowerCase().includes(search) || (item.cat || '').toLowerCase().includes(search);
+        const matchCat = catFilter === 'ALL' || item.cat === catFilter;
+        
+        let matchStatus = true;
+        if (currentFilterStatus === 'INSTOCK') matchStatus = item.qty > item.thresh;
+        else if (currentFilterStatus === 'LOW') matchStatus = item.qty > 0 && item.qty <= item.thresh;
+        else if (currentFilterStatus === 'OUT') matchStatus = item.qty === 0;
+
+        return matchSearch && matchCat && matchStatus;
+      });
+
+      if (filtered.length === 0) {
+        document.getElementById('emptyView').style.display = 'block';
+      } else {
+        document.getElementById('emptyView').style.display = 'none';
+      }
+
+      filtered.forEach(item => {
+        let badge = `<span class="badge badge-ok">✅ ພໍດີ</span>`;
+        if (item.qty === 0) badge = `<span class="badge badge-out">❌ ໝົດແລ້ວ</span>`;
+        else if (item.qty <= item.thresh) badge = `<span class="badge badge-low">⚠️ ໃກ້ໝົດ</span>`;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td style="padding-left: 12px; font-weight: bold; color: #fff; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${item.name}</td>
+          <td style="color: var(--text-muted); font-size: 11px;">${item.cat || 'ທົ່ວໄປ'}</td>
+          <td style="text-align: center;">
+            <div class="qty-controls">
+              <button onclick="updateQty(${item.id}, -1)" class="btn-qty">-</button>
+              <span class="qty-display">${item.qty}</span>
+              <button onclick="updateQty(${item.id}, 1)" class="btn-qty">+</button>
+            </div>
+          </td>
+          <td style="text-align: right; color: var(--text); font-weight: 500;">${item.price.toLocaleString()} ₭</td>
+          <td style="text-align: center;">${badge}</td>
+          <td style="text-align: center;">
+            <div class="action-row">
+              <button onclick="openModal(${item.id})" class="btn-tbl-action">✏️</button>
+              <button onclick="deleteItem(${item.id})" class="btn-tbl-action delete">🗑️</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      updateStats();
+    }
+
+    function updateQty(id, change) {
+      const item = items.find(i => i.id === id);
+      if (item) {
+        item.qty = Math.max(0, item.qty + change);
+        saveToLocalStorage();
+        render();
+      }
+    }
+
+    function updateStats() {
+      let totalQtyVal = 0, alertsVal = 0, totalMoney = 0;
+      items.forEach(i => {
+        totalQtyVal += i.qty;
+        totalMoney += (i.qty * i.price);
+        if (i.qty === 0 || i.qty <= i.thresh) alertsVal++;
+      });
+      document.getElementById('totalItems').innerText = items.length;
+      document.getElementById('totalQty').innerText = totalQtyVal;
+      document.getElementById('totalAlerts').innerText = alertsVal;
+      document.getElementById('totalValue').innerText = totalMoney.toLocaleString() + ' ₭';
+    }
+
+    function setStatusFilter(status) {
+      currentFilterStatus = status;
+      const btns = { 'ALL': 'fAll', 'INSTOCK': 'fIn', 'LOW': 'fLow', 'OUT': 'fOut' };
+      Object.keys(btns).forEach(k => {
+        const b = document.getElementById(btns[k]);
+        if (k === status) b.className = "pill-btn active";
+        else b.className = "pill-btn";
+      });
+      render();
+    }
+
+    function openModal(id = null) {
+      editId = id;
+      const m = document.getElementById('modal');
+      if (id) {
+        document.getElementById('modalTitle').innerText = 'ແກ້ໄຂຂໍ້ມູນສິນຄ້າ';
+        const item = items.find(i => i.id === id);
+        document.getElementById('inpName').value = item.name;
+        document.getElementById('inpCat').value = item.cat || '';
+        document.getElementById('inpQty').value = item.qty;
+        document.getElementById('inpThresh').value = item.thresh;
+        document.getElementById('inpPrice').value = item.price;
+      } else {
+        document.getElementById('modalTitle').innerText = 'ເພີ່ມສິນຄ້າໃໝ່';
+        document.getElementById('inpName').value = '';
+        document.getElementById('inpCat').value = '';
+        document.getElementById('inpQty').value = '0';
+        document.getElementById('inpThresh').value = '10';
+        document.getElementById('inpPrice').value = '0';
+      }
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => { 
+        m.style.opacity = '1';
+        m.querySelector('.modal-content').style.transform = 'scale(1)'; 
+      }, 10);
+    }
+
+    /* Close modal logic */
+    function closeModal() {
+      const m = document.getElementById('modal');
+      m.style.opacity = '0';
+      m.querySelector('.modal-content').style.transform = 'scale(0.95)';
+      setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); }, 150);
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    function saveDataItem() {
+      const name = document.getElementById('inpName').value.trim();
+      const cat = document.getElementById('inpCat').value.trim() || 'ທົ່ວໄປ';
+      const qty = parseInt(document.getElementById('inpQty').value) || 0;
+      const thresh = parseInt(document.getElementById('inpThresh').value) || 10;
+      const price = parseFloat(document.getElementById('inpPrice').value) || 0;
+
+      if (!name) return;
+
+      if (editId) {
+        const item = items.find(i => i.id === editId);
+        if (item) Object.assign(item, { name, cat, qty, thresh, price });
+      } else {
+        const nextId = items.length > 0 ? Math.max(...items.map(i => i.id)) + 1 : 1;
+        items.push({ id: nextId, name, cat, qty, thresh, price });
+      }
+      saveToLocalStorage(); closeModal(); render();
+    }
+
+    function deleteItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      if (confirm(`ຕ້ອງການລົບ "${item.name}" ແທ້ບໍ?`)) {
+        items = items.filter(i => i.id !== id);
+        saveToLocalStorage(); render();
+      }
+    }
+
+    function exportBackup() {
+      const str = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(items, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", str);
+      a.setAttribute("download", `present_stock_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const data = JSON.parse(evt.target.result);
+          if (Array.isArray(data)) { items = data; saveToLocalStorage(); render(); }
+        } catch (err) { alert('ຮູບແບບໄຟລ໌ບໍ່ຖືກຕ້ອງ'); }
+      };
+      reader.readAsText(file);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
